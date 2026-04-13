@@ -1,0 +1,11 @@
+# NuGet Packages
+The packages below are the NuGet Packages required to run the OTMS.
+| Package  | Version |
+| ------------- | ------------- |
+| Microsoft.AspNetCore.Authentication.JwtBearer  | 8.0.25 |
+| Microsoft.AspNetCore.OpenApi  | 8.0.25 |
+| Microsoft.EntityFrameworkCore  | 8.0.25 |
+| Microsoft.EntityFrameworkCore.SqlServer  | 8.0.25 |
+| Microsoft.EntityFrameworkCore.Tools  | 8.0.25 |
+| Swashbuckle.AspNetCore  | 6.6.2 |
+| System.IdentityModel.Tokens.Jwt  | 8.17.0 |
