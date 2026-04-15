@@ -1,3 +1,9 @@
+# Softwares
+The softwares that the Development Team will need in order for this to work are - **As of April 15, 2026**:
+1. SQL Server Management Studio 21
+2. Visual Studio 2021
+3. Visual Studio Code
+
 # NuGet Packages
 The packages below are the NuGet Packages required to run the OTMS.
 | Package  | Version |
