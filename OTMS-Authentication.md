@@ -23,7 +23,8 @@ namespace Authentication.Entities
 
 # Data Transfer Objects
 
-Work in Progress.
+Directory:
+Entities > Models > UserDTO.cs
 
 # Authentication Controller
 
