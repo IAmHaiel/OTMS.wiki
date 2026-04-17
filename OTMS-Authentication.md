@@ -5,9 +5,7 @@ Work in Progress.
 
 # User Entity
 
-Directory:
-
-Entities > User.cs
+Directory:<br />Entities > User.cs
 
 ```
 namespace Authentication.Entities
@@ -24,9 +22,18 @@ namespace Authentication.Entities
 
 # Data Transfer Objects
 
-Directory:
+Directory:<br />Entities > Models > UserDTO.cs
 
-Entities > Models > UserDTO.cs
+```
+namespace Authentication.Entities.Models
+{
+    public class UserDTO
+    {
+        public string Username { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
+    }
+}
+```
 
 # Authentication Controller
 
