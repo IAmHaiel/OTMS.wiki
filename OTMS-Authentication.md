@@ -5,7 +5,21 @@ Work in Progress.
 
 # User Entity
 
-Work in Progress.
+Directory:
+Entities -> User.cs
+
+```
+namespace Authentication.Entities
+{
+    public class User
+    {
+        public string Username { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
+    }
+}
+```
+
+
 
 # Data Transfer Objects
 
