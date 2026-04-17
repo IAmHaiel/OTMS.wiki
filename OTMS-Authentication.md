@@ -4,15 +4,53 @@ OTMS uses JWT (JSON Web Tokens) to authenticate and authorize/secure the API end
 Work in Progress.
 
 # User Entity
+
+Work in Progress.
+
 # Data Transfer Objects
+
+Work in Progress.
+
 # Authentication Controller
+
+Work in Progress.
+
 # Password Hashing
+
+Work in Progress.
+
 # Login Endpoint
+
+Work in Progress.
+
 # Generating JWT Tokens
+
+Work in Progress.
+
 # Entity Framework Core and Database Context
+
+Work in Progress.
+
 # Code-First Migrations
+
+Work in Progress.
+
 # AuthService and IAuthService
+
+Work in Progress.
+
 # Secure Endpoints with [Authorize]
+
+Work in Progress.
+
 # Adding Roles to Endpoint Access
+
+Work in Progress.
+
 # Refresh Tokens
+
+Work in Progress.
+
 # Refresh Token Endpoint
+
+Work in Progress.
