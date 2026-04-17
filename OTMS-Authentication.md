@@ -17,6 +17,8 @@ namespace Authentication.Entities
     }
 }
 ```
+<br />
+User.cs will be used to track down the user records and will be stored in the database.
 
 
 
