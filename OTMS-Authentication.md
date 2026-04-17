@@ -6,6 +6,7 @@ Work in Progress.
 # User Entity
 
 Directory:
+
 Entities > User.cs
 
 ```
@@ -24,6 +25,7 @@ namespace Authentication.Entities
 # Data Transfer Objects
 
 Directory:
+
 Entities > Models > UserDTO.cs
 
 # Authentication Controller
