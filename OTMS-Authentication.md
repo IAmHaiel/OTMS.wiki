@@ -6,7 +6,7 @@ Work in Progress.
 # User Entity
 
 Directory:
-Entities -> User.cs
+Entities > User.cs
 
 ```
 namespace Authentication.Entities
