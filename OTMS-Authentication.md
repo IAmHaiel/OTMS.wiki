@@ -18,10 +18,16 @@ namespace Authentication.Entities
         public string PasswordHash { get; set; } = string.Empty;
         public string Role { get; set; } = string.Empty;
         public string? RefreshToken { get; set; }
-        public DateTime? RefreshTokenExpiryDate { get; set; }
+        public DateTime? RefreshTokenExpiryTime { get; set; }
     }
 }
 ```
 
-**Guid** generates a random ID as the primary key for the User.
-`public Guid Id { get; set; }`
+**Guid** generates a random ID as the primary key for the User. `public Guid Id { get; set; }`<br /><br />
+**Username** will be used as an option for logging in. `public string Username { get; set; } = string.Empty;`<br /><br />
+**PasswordHash** will be the password for the account. `public string PasswordHash { get; set; } = string.Empty;`<br /><br />
+**Role** will be the Role of the account. Such as: Super Admin, Admin, User. `public string Role { get; set; } = string.Empty;`<br /><br />
+**RefreshToken** is a randomized string that will be used for refreshing the access token once it expires, so that the account can request for a new one for authorization. `public string? RefreshToken { get; set; }`<br /><br />
+**RefreshTokenExpiryTime** is the exact DateTime of when the Refresh Token will expire. `public DateTime? RefreshTokenExpiryTime { get; set; }`<br /><br />
+
+# Data Transfer Objects
