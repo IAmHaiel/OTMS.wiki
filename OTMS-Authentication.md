@@ -3,80 +3,25 @@ OTMS uses JWT (JSON Web Tokens) to authenticate and authorize/secure the API end
 
 Work in Progress.
 
-# User Entity
+# User Entity Model
+Directory: [Entities] > User.cs <br />
 
-Directory:<br />Entities > User.cs
+**User.cs** will be used as the entity/table for the database; this project uses Entity Framework Core to implement database functionalities.
 
 ```
 namespace Authentication.Entities
 {
     public class User
     {
+        public Guid Id { get; set; }
         public string Username { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
-    }
-}
-```
-<br />
-User.cs will be used to track down the user records and will be stored in the database.
-
-
-
-# Data Transfer Objects
-
-Directory:<br />Entities > Models > UserDTO.cs
-
-```
-namespace Authentication.Entities.Models
-{
-    public class UserDTO
-    {
-        public string Username { get; set; } = string.Empty;
-        public string PasswordHash { get; set; } = string.Empty;
+        public string Role { get; set; } = string.Empty;
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenExpiryDate { get; set; }
     }
 }
 ```
 
-# Authentication Controller
-
-Work in Progress.
-
-# Password Hashing
-
-Work in Progress.
-
-# Login Endpoint
-
-Work in Progress.
-
-# Generating JWT Tokens
-
-Work in Progress.
-
-# Entity Framework Core and Database Context
-
-Work in Progress.
-
-# Code-First Migrations
-
-Work in Progress.
-
-# AuthService and IAuthService
-
-Work in Progress.
-
-# Secure Endpoints with [Authorize]
-
-Work in Progress.
-
-# Adding Roles to Endpoint Access
-
-Work in Progress.
-
-# Refresh Tokens
-
-Work in Progress.
-
-# Refresh Token Endpoint
-
-Work in Progress.
+**Guid** generates a random ID as the primary key for the User.
+`public Guid Id { get; set; }`
