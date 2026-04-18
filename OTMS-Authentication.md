@@ -31,3 +31,4 @@ namespace Authentication.Entities
 **RefreshTokenExpiryTime** is the exact DateTime of when the Refresh Token will expire.<br /> `public DateTime? RefreshTokenExpiryTime { get; set; }`<br /><br />
 
 # Data Transfer Objects
+Generally used for mapping the data values that will be stored and fetched from the database, this can be also used for the format of requesting data in APIs.
