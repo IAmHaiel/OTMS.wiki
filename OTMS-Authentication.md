@@ -327,8 +327,8 @@ private async Task<User?> ValidateRefreshTokenAsync(Guid userId, string refreshT
 
 This will initialize the user object and find the user based on the userId, it will check the following conditions to return null:
 * User is null
-* User's Refresh Token is not equals to the refreshToken of the request.
-* User's RefreshTokenExpiryDate expired.
+* User's Refresh Token is not the same as the refreshToken of the request.
+* User's Refresh Token's date expired.
 
 else it will return the user.
 
