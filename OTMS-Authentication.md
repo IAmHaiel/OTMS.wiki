@@ -169,3 +169,81 @@ This both are required for making sure that the program uses both Authentication
 app.UseAuthentication();
 app.UseAuthorization();
 ```
+
+
+# Database Context
+The Database Context converts the Entities that the developers made to a format that is suitable for the Database, in this case, the one that MSSQL uses.
+
+```
+using Authentication.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Authentication.Data
+{
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+    {
+        public DbSet<User> Users { get; set; }
+
+
+    }
+}
+```
+
+It is important to take note here that the DbSet<User> comes from the Entity User, it will use that for navigating or even tracking the data in relevant to the headers/columns.
+
+# Services
+Services are used for implementing the logic and functionality of the program, which in this case, the Authentication of the user or the logic of JWT.
+## Interface
+Interfaces are an abstract form of the methods that the Services will inherit for full functionality, it provides flexibility and scalability.
+
+```
+using Authentication.Entities;
+using Authentication.Entities.Models;
+
+namespace Authentication.Services
+{
+    public interface IAuthService
+    {
+        Task<User?> RegisterAsync(UserDTO request);
+        Task<TokenResponseDTO?> LoginAsync(UserDTO request);
+        Task<TokenResponseDTO?> RefreshTokensAsync(RefreshTokenRequestDTO request);
+    }
+}
+```
+
+Async are usually named in the methods if we are going to use Database functionalities such as saving to it.
+
+## Service
+Services are the implementation of the abstracted methods from the interfaces, the interface will be the "bridge" from the request towards the functionality. This part will be divided by methods.
+
+### Main Method
+This is the first thing that you will see on top, you will see that the AuthService inherited the Database Context and the IConfiguration which will be used for JWT and also this class implements the IAuthService.
+
+```
+public class AuthService(AppDbContext context, IConfiguration configuration) : IAuthService
+{
+}
+```
+
+### LoginAsync
+This is an Async Task which uses the UserDTO as the request for the API.
+```
+public async Task<TokenResponseDTO?> LoginAsync(UserDTO request)
+{
+    var user = await context.Users.FirstOrDefaultAsync(u => u.Username == request.Username);
+
+    if (user is null)
+    {
+        return null;
+    }
+    if (new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, request.PasswordHash) == PasswordVerificationResult.Failed)
+    {
+        return null;
+    }
+
+    return await CreateTokenResponse(user);
+}
+```
+We can observe here that the `var user` finds if there is an existing user by the username, if there is none it will return null.<br /><br />
+After that we will use the PasswordHasher class to verify the hashed password that was stored inside of the database and check if the `user.PasswordHash` (the one that is current) is same as the `request.PasswordHash` (the one that is stored in the database) and if it is failed then return null.<br /><br />
+Then, it will return the `CreateTokenResponse(user)` which is an async (because a database is involved) helper method that will return the `AccessToken` and the `RefreshToken` (one will be saved in the database).
