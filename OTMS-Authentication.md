@@ -68,3 +68,28 @@ namespace Authentication.Entities.Models
     }
 }
 ```
+
+# appsettings.json
+
+This is where the configuration of the Database and the JWT will be located.
+```
+{
+  "ConnectionStrings": {
+    "UserDatabase": "Server=localhost\\SQLEXPRESS;Database=UserDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "AppSettings": {
+    "Token": "MySuperSecureAndRandomKeyThatLooksJustAwesomeAndNeedsToBeVeryVeryLong!!!111oneeleven",
+    "Issuer": "OperationalTaskManagementSystem",
+    "Audience": "OperationalTeamMembers"
+  }
+}
+```
+
+**ConnectionStrings** is where we are linking our database from our system.<br />
+While the **AppSettings** that contains the Token, Issuer, and Audience sets the configuration for the Token length, who is the Issuer and the Audience.
+
+
+
+# Program.cs
+
+This part contains editing the Swagger Docs for Authorization, adding Database Contexts, Adding Authorization (Securing API Endpoints), adding Scopes for Interfaces, and adding UseAuthentication and UseAuthorization.
