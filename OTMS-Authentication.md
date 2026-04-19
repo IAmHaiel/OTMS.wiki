@@ -247,3 +247,127 @@ public async Task<TokenResponseDTO?> LoginAsync(UserDTO request)
 We can observe here that the `var user` finds if there is an existing user by the username, if there is none it will return null.<br /><br />
 After that we will use the PasswordHasher class to verify the hashed password that was stored inside of the database and check if the `user.PasswordHash` (the one that is current) is same as the `request.PasswordHash` (the one that is stored in the database) and if it is failed then return null.<br /><br />
 Then, it will return the `CreateTokenResponse(user)` which is an async (because a database is involved) helper method that will return the `AccessToken` and the `RefreshToken` (one will be saved in the database).
+
+### CreateTokenResponse Async
+This is used for creating the AccessTokens for authorization and the RefreshTokens for requesting an Access Token once it expires.
+```
+ private async Task<TokenResponseDTO> CreateTokenResponse(User user)
+ {
+     return new TokenResponseDTO
+     {
+         AccessToken = CreateToken(user),
+         RefreshToken = await GenerateAndSaveRefreshTokenAsync(user)
+     };
+ }
+```
+We can obtain the `AccessToken` through the method `CreateToken(user)` and `RefreshToken` from the method that generates a `RefreshToken` and saves it to the user's database.
+
+
+### RegisterAsync
+
+```
+public async Task<User?> RegisterAsync(UserDTO request)
+{
+    if(await context.Users.AnyAsync(u => u.Username == request.Username))
+    {
+        return null;
+    }
+
+    var user = new User();
+    var hashedPassword = new PasswordHasher<User>()
+        .HashPassword(user, request.PasswordHash);
+
+    user.Username = request.Username;
+    user.PasswordHash = hashedPassword;
+
+    context.Users.Add(user);
+    await context.SaveChangesAsync();
+
+    return user;
+}
+```
+
+This first checks if there is an existing `Username`, because if there is, we shouldn't make something similar to it.<br /><br />
+Once it is cleared, a `user object` will be created and the password that was requested from registering the account will be hashed, both will be stored in the `user object` and it will be saved inside of the database then return it back to the requesting body.
+
+### RefreshTokensAsync
+```
+public async Task<TokenResponseDTO?> RefreshTokensAsync(RefreshTokenRequestDTO request)
+{
+    var user = await ValidateRefreshTokenAsync(request.UserId, request.RefreshToken);
+
+    if (user is null)
+        return null;
+
+    return await CreateTokenResponse(user);
+}
+```
+
+### ValidateRefreshTokensAsync
+```
+private async Task<User?> ValidateRefreshTokenAsync(Guid userId, string refreshToken)
+{
+    var user = await context.Users.FindAsync(userId);
+
+    if (user is null || user.RefreshToken != refreshToken || user.RefreshTokenExpiryDate <= DateTime.UtcNow)
+    {
+        return null;
+    }
+
+    return user;
+}
+```
+
+### GenerateRefreshTokens
+```
+private string GenerateRefreshToken()
+{
+    var randomNumber = new byte[32];
+    using var rng = RandomNumberGenerator.Create();
+    rng.GetBytes(randomNumber);
+    return Convert.ToBase64String(randomNumber);
+}
+```
+
+### GenerateAndSaveRefreshTokensAsync
+```
+  private async Task<string> GenerateAndSaveRefreshTokenAsync(User user)
+  {
+      var refreshToken = GenerateRefreshToken();
+      user.RefreshToken = refreshToken;
+      user.RefreshTokenExpiryDate = DateTime.UtcNow.AddDays(7);
+      await context.SaveChangesAsync();
+      return refreshToken;
+  }
+```
+
+### CreateToken
+```
+private string CreateToken(User user)
+{
+    var claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.Name, user.Username),
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(ClaimTypes.Role, user.Role)
+    };
+
+    //Signing Key
+    var key = new SymmetricSecurityKey(
+        Encoding.UTF8.GetBytes(configuration.GetValue<string>("AppSettings:Token")!));
+
+    // Signing Credentials
+    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha512);
+
+    // Descriptor that describes the JSON WEB TOKEN
+    var tokenDescriptor = new JwtSecurityToken(
+        issuer: configuration.GetValue<string>("AppSettings:Issuer"),
+        audience: configuration.GetValue<string>("AppSettings:Audience"),
+        claims: claims,
+        expires: DateTime.UtcNow.AddDays(1),
+        signingCredentials: creds
+        );
+
+    return new JwtSecurityTokenHandler().WriteToken(tokenDescriptor);
+}
+```
