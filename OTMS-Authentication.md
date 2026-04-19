@@ -93,3 +93,79 @@ While the **AppSettings** that contains the Token, Issuer, and Audience sets the
 # Program.cs
 
 This part contains editing the Swagger Docs for Authorization, adding Database Contexts, Adding Authorization (Securing API Endpoints), adding Scopes for Interfaces, and adding UseAuthentication and UseAuthorization.
+
+## Authorize Button in Swagger
+This only enables the Authorize Button on the Swagger so that we can Authorize the logged in user and test out the Security of the APIs.
+```
+// Authorize Button
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "OTMS API", Version = "v1" });
+
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+```
+
+## Database Context
+For adding database context so that we can use it with our EFCore, we will use this line.
+```
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("UserDatabase")));
+```
+Remember that the "UserDatabase" is the exact name that was located in the appsettings.json. Always match these to make sure nothing goes wrong.<br /><br />
+
+## Securing API Endpoints
+This is how we secure the API Endpoints, after marking the API Endpoint with [Authorize], this is what's happening behind the scenes, we are adding Authentication and adding JWT Bearer where we validate the Access Token wherein the passed parameters should validate the legitimacy of the Issuer and the Audience by searching it in the appsettings.json, validating the Lifetime of the Access Token, and also the length of the Token or SigningKey.
+```
+// Authorize / Securing Endpoints
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidIssuer = builder.Configuration["AppSettings:Issuer"],
+        ValidateAudience = true,
+        ValidAudience = builder.Configuration["AppSettings:Audience"],
+        ValidateLifetime = true,
+        IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(builder.Configuration["AppSettings:Token"]!)),
+        ValidateIssuerSigningKey = true
+    };
+});
+```
+
+## Interfaces and Services
+This is how we add the Interfaces for the Services, this is the best practice for scalability of the codes while also implementing the core principles of Object-Oriented Programming (Abstraction)
+```
+builder.Services.AddScoped<IAuthService, AuthService>();
+```
+
+
+## Use Authentication and Authorization
+This both are required for making sure that the program uses both Authentication and Authorization.
+```
+app.UseAuthentication();
+app.UseAuthorization();
+```
