@@ -32,3 +32,39 @@ namespace Authentication.Entities
 
 # Data Transfer Objects
 Generally used for mapping the data values that will be stored and fetched from the database, this can be also used for the format of requesting data in APIs.
+
+This is used for requesting user login data from the API.
+```
+namespace Authentication.Entities.Models
+{
+    public class UserDTO
+    {
+        public string Username { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
+    }
+}
+```
+
+This is used for requesting refresh tokens for the user to get a new access token which will be used for Authorization.
+```
+namespace Authentication.Entities.Models
+{
+    public class RefreshTokenRequestDTO
+    {
+        public Guid UserId { get; set; }
+        public required string RefreshToken { get; set; }
+    }
+}
+```
+
+This is used for getting the AccessToken and the RefreshToken at the same time once the user logged in successfully.
+```
+namespace Authentication.Entities.Models
+{
+    public class TokenResponseDTO
+    {
+        public required string AccessToken { get; set; }
+        public required string RefreshToken { get; set; }
+    }
+}
+```
