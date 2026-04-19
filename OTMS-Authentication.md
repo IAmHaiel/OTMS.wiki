@@ -1,7 +1,11 @@
 # JSON Web Tokens Authentication
-OTMS uses JWT (JSON Web Tokens) to authenticate and authorize/secure the API endpoints to avoid unauthorized access.
+**Written by**: Reveche, John Angelo Mikhail (Developer of OTMS)<br /><br />
 
-Work in Progress.
+OTMS uses JWT (JSON Web Tokens) to authenticate and authorize/secure the API endpoints to avoid unauthorized access.<br /><br />
+
+Use [JSON Web Tokens - jwt.io](https://www.jwt.io/) for testing the generated Token.<br /><br />
+
+This chapter includes how the JWT is built within the system of OTMS, it tackles how is it used, how to implement it, and how do we integrate with one another when using this as the Authentication/Authorization.
 
 # User Entity Model
 Directory: [Entities] > User.cs <br />
