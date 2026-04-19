@@ -303,6 +303,9 @@ public async Task<TokenResponseDTO?> RefreshTokensAsync(RefreshTokenRequestDTO r
 }
 ```
 
+A `user object` will be initialized and it will use the `ValidateRefreshTokenAsync` and pass on the requested data to there, if the `user` returns null then it will return null or else it will return the `CreateTokenResponse(user)`.
+
+
 ### ValidateRefreshTokensAsync
 ```
 private async Task<User?> ValidateRefreshTokenAsync(Guid userId, string refreshToken)
@@ -318,6 +321,14 @@ private async Task<User?> ValidateRefreshTokenAsync(Guid userId, string refreshT
 }
 ```
 
+This will initialize the user object and find the user based on the userId, it will check the following conditions to return null:
+* User is null
+* User's Refresh Token is not equals to the refreshToken of the request.
+* User's RefreshTokenExpiryDate expired.
+
+else it will return the user.
+
+
 ### GenerateRefreshTokens
 ```
 private string GenerateRefreshToken()
@@ -328,6 +339,10 @@ private string GenerateRefreshToken()
     return Convert.ToBase64String(randomNumber);
 }
 ```
+
+This is a helper method which will generate a random string that will serves as the `Refresh Token`, it will do that by generating a random number and converting it to Base64 String.
+
+
 
 ### GenerateAndSaveRefreshTokensAsync
 ```
@@ -340,6 +355,8 @@ private string GenerateRefreshToken()
       return refreshToken;
   }
 ```
+
+This is different from the GenerateRefreshToken because this is a helper function within the Service which will save the `Refresh Token` to the authenticated user's database. The `refreshToken` will be saved on the user parameter, along with other details such as the expiry date then save it to the database then return the refreshToken back to the requesting body.
 
 ### CreateToken
 ```
@@ -371,3 +388,16 @@ private string CreateToken(User user)
     return new JwtSecurityTokenHandler().WriteToken(tokenDescriptor);
 }
 ```
+
+This one works by creating the `Access Token`, it will first create the claims which will basically create the Access Token based on the user's credentials such as the `username`, `id`, and the `role`.<br /><br />
+Next, will be the Signing Key which signs the token so that it can be verified if it is not been tampered, and it shouldn't be null also. <br /><br />
+The Signing Credentials is the `secret key` that was created in the `appsettings.json`, it contains the hashing algorithm that is used for signing the token and this makes the token tamper-proof.<br /><br />
+The `tokenDescriptor` is used for creating the `Access Token`, this will build the actual Json Web Token and each part of these matters:
+* issuer - Which is who created the token (app or the server itself)
+* audience - Who the token is inteded for (this is usually for the API or the users)
+* claims - The data inside of the token which includes the `id`, `username`, `roles` as defined above.
+* expires - The token expiration.
+* signingCredentials - Which uses the secret key defined in `appsettings.json` to sign the token.
+
+After building the JWT, it will convert the token object into a `compact string` which is sent to the client.<br /><br />
+Example: `eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9...`
